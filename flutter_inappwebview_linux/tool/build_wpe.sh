@@ -148,6 +148,13 @@ if [ -z "$BUILD_DIR" ]; then
 fi
 mkdir -p "$BUILD_DIR"
 BUILD_DIR="$(cd "$BUILD_DIR" && pwd)"
+# The extracted sources are no projects of the workspace: a skip marker keeps
+# every Tom tool (buildkit, testkit, issuekit, ...) out of the build folder.
+[ -f "$BUILD_DIR/tom_skip.yaml" ] || cat > "$BUILD_DIR/tom_skip.yaml" <<'SKIP'
+# Skip marker (written by flutter_inappwebview_linux/tool/build_wpe.sh): the
+# extracted WPE WebKit sources and builds are no projects of the workspace;
+# every Tom tool (buildkit, testkit, issuekit, ...) leaves this folder out.
+SKIP
 if [ "$PREFIX_GIVEN" = 1 ]; then mkdir -p "$PREFIX"; PREFIX="$(cd "$PREFIX" && pwd)"; fi
 
 libwpe_tar="libwpe-$LIBWPE_VERSION.tar.xz"
