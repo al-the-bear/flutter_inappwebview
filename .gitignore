@@ -27,6 +27,8 @@
 .packages
 build/
 .fvm/
+# testkit's records (the workspace guidelines: testlog/ is never tracked).
+testlog/
 
 flutter_driver_tests.log
 tool/chromedriver
